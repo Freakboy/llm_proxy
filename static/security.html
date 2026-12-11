@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>访问密钥 · LLM Proxy</title>
+  <link rel="stylesheet" href="{{ console_asset('security-page.css') }}">
+  <link rel="stylesheet" href="{{ console_asset('admin-ui.css') }}">
+  <link rel="stylesheet" href="{{ console_asset('console-ui.css') }}">
+</head>
+<body>
+<main class="shell security-page">
+  <header>
+    <div><div class="kicker">LLM PROXY / ACCESS CONTROL</div><h1>访问密钥</h1></div>
+    <div id="notice" class="feedback" role="status" aria-live="polite">加载中...</div>
+  </header>
+  <nav class="nav">
+    <a href="/admin">渠道管理</a>
+    <a href="/admin/mappings">模型映射</a>
+    <a href="/admin/logs">请求日志</a>
+    <a class="active" href="/admin/security" aria-current="page">访问密钥</a>
+    <a href="/admin/logout">退出</a>
+  </nav>
+  <section class="grid">
+    <div class="panel">
+      <div class="head"><h2>添加共享 Key</h2></div>
+      <form class="body" id="keyForm">
+        <label>名称<input id="name" placeholder="例如：OpenCode"></label>
+        <label>API Key<input id="key" type="password" minlength="12" required autocomplete="new-password"></label>
+        <p class="hint">Key 至少 12 位。生成仅在本地进行，点击“添加并启用”后生效；请提前保存明文。</p>
+        <button type="button" onclick="generateKey()">生成随机 Key</button>
+        <button class="primary" type="submit">添加并启用</button>
+      </form>
+    </div>
+    <div class="panel">
+      <div class="head"><h2>已配置 Key</h2></div>
+      <div id="keys"></div>
+    </div>
+  </section>
+</main>
+<script type="application/json" id="initial-data">{{ initial|tojson }}</script>
+<script src="{{ console_asset('security-page.js') }}"></script>
+</body>
+</html>

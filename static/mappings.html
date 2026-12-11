@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模型映射 · LLM Proxy</title>
+  <link rel="stylesheet" href="{{ console_asset('model-ui.css') }}">
+  <link rel="stylesheet" href="{{ console_asset('mappings-page.css') }}">
+<link rel="stylesheet" href="{{ console_asset('admin-ui.css') }}">
+<link rel="stylesheet" href="{{ console_asset('console-ui.css') }}">
+</head>
+<body><main class="shell">
+  <header><div><div class="kicker">LLM PROXY / MODEL ROUTING</div><h1>模型映射</h1></div><div id="notice" class="notice">加载中...</div></header>
+  <nav class="nav"><a href="/admin">渠道管理</a><a class="active" href="/admin/mappings">模型映射</a><a href="/admin/logs">请求日志</a><a href="/admin/security">访问密钥</a><a href="/admin/logout">退出</a></nav>
+  <p class="intro">默认精确匹配目标列表中的完整模型 ID，区分大小写。全局映射可开启前缀和后缀匹配；渠道映射是显式覆盖，始终按完整 ID 匹配。转发保留完整模型 ID。</p>
+  <section class="grid">
+    <div class="panel"><div class="head"><h2>全局请求模型</h2><div class="head-actions"><button onclick="batchImport('globalRows')">批量导入</button><button onclick="addRow('globalRows')">+ 添加</button></div></div><div class="body"><div class="mapping-mode"><label><input id="mappingFamilyMatching" type="checkbox" role="switch" aria-describedby="mappingModeHint" onchange="changeMatchingMode(this.checked)"><span>允许前缀和后缀匹配</span></label><p id="mappingModeHint">关闭时只匹配列出的完整 ID。开启后，裸名称可匹配厂商前缀和 -后缀，带厂商前缀的目标只扩展 -后缀。仅影响全局映射，保存全局映射后生效。</p></div><div class="legend"><span><b>请求模型</b>：客户端提交的别名</span><span><b>目标模型</b>：逗号分隔，按顺序尝试；选择、拉取仅暂存，保存映射后生效</span></div><div id="globalRows"></div><button class="primary" id="saveGlobal" onclick="saveGlobal()">保存全局映射</button></div></div>
+    <div class="panel"><div class="head"><h2>单渠道覆盖</h2><div class="head-actions"><button onclick="batchImport('channelRows')">批量导入</button><button onclick="addRow('channelRows')">+ 添加</button></div></div><div class="body"><div class="tools"><select id="channelSelect" aria-label="映射渠道" onchange="renderChannel()"></select><button onclick="loadConfig()">重新读取</button></div><div id="channelRows"></div><button class="primary" id="saveChannel" onclick="saveChannel()">保存渠道映射</button></div></div>
+  </section>
+</main><dialog id="mappingEditorDialog"><div class="editor-head"><strong id="mappingEditorTitle">扩大编辑</strong><button type="button" onclick="$('mappingEditorDialog').close()" aria-label="关闭">×</button></div><textarea id="mappingEditor" spellcheck="false" aria-labelledby="mappingEditorTitle"></textarea><div class="editor-actions"><button type="button" class="primary" id="applyMappingEditor">应用</button><button type="button" onclick="$('mappingEditorDialog').close()">取消</button></div></dialog>
+<dialog id="batchDialog" aria-labelledby="batchTitle"><div class="editor-head"><strong id="batchTitle">批量创建别名预览</strong><button type="button" onclick="$('batchDialog').close()">关闭</button></div><p class="intro">每个目标创建一个请求别名。确认仅添加草稿行，保存映射后才导入并生效。</p><div id="batchRows"></div><p id="batchError" role="alert"></p><div class="editor-actions"><button type="button" class="primary" id="applyBatch">确认添加</button><button type="button" onclick="$('batchDialog').close()">取消</button></div></dialog>
+<script src="{{ console_asset('model-ui.js') }}"></script><script type="application/json" id="initial-data">{{ initial|tojson }}</script>
+<script src="{{ console_asset('mappings-page.js') }}"></script></body></html>

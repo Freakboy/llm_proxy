@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>请求日志 · LLM Proxy</title>
+  <link rel="stylesheet" href="{{ console_asset('logs-page.css') }}">
+<link rel="stylesheet" href="{{ console_asset('admin-ui.css') }}"><link rel="stylesheet" href="{{ console_asset('console-ui.css') }}">
+</head>
+<body><main class="shell">
+  <header><div><div class="kicker">LLM PROXY / REQUEST OBSERVABILITY</div><h1>请求日志</h1></div><div id="notice" class="notice">加载中...</div></header>
+  <nav class="nav"><a href="/admin">渠道管理</a><a href="/admin/mappings">模型映射</a><a class="active" href="/admin/logs">请求日志</a><a href="/admin/security">访问密钥</a><a href="/admin/logout">退出</a></nav>
+  <section class="stats"><button class="stat" data-result="all"><strong id="total">0</strong><span>全部上游尝试</span></button><button class="stat" data-result="success"><strong id="success">0</strong><span>✓ 成功尝试</span></button><button class="stat" data-result="error"><strong id="error">0</strong><span>× 失败尝试（含限流）</span></button></section>
+  <section class="tools"><input id="search" placeholder="检索请求模型、渠道、上游模型、路由或错误"><select id="result"><option value="all">全部结果</option><option value="success">仅成功</option><option value="error">仅失败</option></select><select id="type"><option value="all">全部协议</option><option>openai-chat</option><option>openai-responses</option><option>claude</option><option>gemini</option></select><button onclick="loadLogs()">刷新</button><button class="danger" onclick="clearLogs()">清空日志</button></section>
+  <div class="refresh-bar"><button id="pauseRefresh" type="button">暂停自动刷新</button><span id="refreshState" role="status">自动刷新中 · 每 5 秒</span></div><p class="hint">每行是一条上游尝试，不代表整个请求的最终结果；失败后可能已切换其他渠道成功。</p>
+  <div class="panel"><table class="log-table"><thead><tr><th>时间</th><th>请求别名 → 渠道 → 上游模型 / 错误摘要</th><th>尝试结果</th><th>耗时 / 响应</th></tr></thead><tbody id="rows"></tbody></table></div>
+</main><dialog id="errorDialog"><div class="detail-head"><strong>上游尝试详情</strong><div><button onclick="copyText($('errorText').textContent)">复制全部</button><button onclick="$('errorDialog').close()" aria-label="关闭">×</button></div></div><pre id="errorText"></pre></dialog><script type="application/json" id="initial-data">{{ initial|tojson }}</script>
+<script src="{{ console_asset('logs-page.js') }}"></script></body></html>

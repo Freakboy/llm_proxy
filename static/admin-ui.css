@@ -1,0 +1,44 @@
+/* Shared visual contract for channel, model and mapping management. */
+body{font:14px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.shell{max-width:1320px;margin:auto;padding:28px}
+.shell header{align-items:center;gap:20px;padding-bottom:20px}
+.shell h1{font:650 30px/1.3 system-ui,sans-serif;letter-spacing:-.5px}
+.shell .kicker{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+.shell .nav{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 24px}
+.shell .nav a{font:500 13px/1.5 system-ui,sans-serif;border-radius:7px;padding:8px 12px}
+body button,.shell button,.shell .actions a{font:500 13px/1.5 system-ui,sans-serif;min-height:36px;padding:8px 12px;border-radius:7px;box-shadow:none;letter-spacing:normal}
+body button.primary,.shell button.primary{background:var(--green);border-color:var(--green);color:#17200e}
+body button:disabled{opacity:.45;cursor:not-allowed}
+.shell input,.shell select,dialog input,dialog select,dialog textarea{font:inherit;border-radius:7px;min-width:0}
+.shell .panel,.shell .model-panel{border-radius:10px}
+.shell .head,.shell .list-head{padding:16px 18px}
+.shell .head h2,.shell .list-head h2{font:600 15px/1.5 system-ui,sans-serif}
+.shell .intro,.shell .description,.shell .hint{line-height:1.7}
+.shell .grid{grid-template-columns:minmax(0,1fr);gap:24px}
+.shell .mapping-row{padding:18px 0;gap:12px;grid-template-columns:minmax(160px,.8fr) minmax(220px,1.6fr)}
+.shell .mapping-field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+.shell .field-caption{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.shell .row-actions{grid-column:1/-1;grid-row:auto;align-items:center}
+.shell .row-actions .danger{margin-left:auto;border-color:transparent;background:transparent}
+.shell .parameter-info{font-size:12px;align-items:center;padding:10px 12px;background:var(--raised);border-radius:7px;flex-wrap:wrap}
+.shell .mapping-row>.danger{align-self:start}
+.shell .legend{display:none}
+.shell .mapping-field input{padding:10px}
+.shell .body>.primary{margin-top:18px}
+dialog:not(.mui-dialog){border-radius:12px;font:14px/1.55 system-ui,sans-serif}
+dialog:not(.mui-dialog) h2{font:650 22px/1.4 system-ui,sans-serif}
+#channelForm label:has(>textarea[hidden]){display:none}
+.connection-advanced{border-top:1px solid var(--line);padding-top:14px}.connection-advanced summary{cursor:pointer;color:var(--muted);margin-bottom:12px}.connection-advanced[open]{display:grid;gap:12px}
+.mui-list .mui-stat>strong{font-size:16px}
+.mui-list .mui-id{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px}
+.mui-list .mui-row{grid-template-columns:minmax(180px,1fr) 180px minmax(150px,220px) auto;gap:14px;padding:14px 4px}
+@media(max-width:900px){.mui-list .mui-row{grid-template-columns:minmax(0,1fr) 180px}}
+@media(max-width:650px){.mui-list .mui-row{grid-template-columns:minmax(0,1fr)}}
+.mui-list .mui-row{border:0;border-bottom:1px solid var(--mui-line);border-radius:0;margin:0;padding:18px 4px;background:transparent}
+.mui-list .mui-row:last-child{border-bottom:0}
+.mui-list .mui-badge{border:0;background:transparent;padding:0 4px 0 0}
+.mui-list .mui-supported{color:var(--mui-green)}
+.mui-dialog .mui-row{grid-template-columns:minmax(0,1fr) 180px;gap:10px}
+.mui-dialog .mui-row .mui-capabilities{grid-column:1/-1}
+.mui-list .mui-tags{max-height:42px;overflow:auto}
+@media(max-width:650px){.shell{padding:16px}.shell header{align-items:start}.shell h1{font-size:26px}.shell .mapping-row{grid-template-columns:minmax(0,1fr)}.shell .row-actions{grid-column:1;grid-row:auto}.mui-dialog .mui-row{grid-template-columns:minmax(0,1fr)}.shell .parameter-info{align-items:start}.shell .nav{margin-bottom:18px}}

@@ -1,0 +1,11 @@
+{
+  "listen": "127.0.0.1:3838",
+  "http2": false,
+  "proxy": "",
+  "modelMap": {},
+  "mapping_family_matching": false,
+  "model_metadata_overrides": {},
+  "mapping_metadata_overrides": {},
+  "apiKeys": [],
+  "channels": []
+}
